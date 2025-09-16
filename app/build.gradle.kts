@@ -13,7 +13,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -52,5 +51,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-//    implementation("com.github.GrenderG:Toasty:1.5.2")
+    implementation("com.github.bumptech.glide:glide:4.16.0")//Glide
+//    implementation("com.github.GrenderG:Toasty:1.5.2")//Toasty
 }
