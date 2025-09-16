@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    tools:context=".demo.ButtonActivity">
+
+    <Button
+        android:id="@+id/bot1"
+        android:layout_width="112dp"
+        android:layout_height="63dp"
+        android:onClick="click1"
+        android:text="圆角"
+        app:backgroundTint="@color/bule"
+        app:cornerRadius="8dp"
+        app:strokeColor="@color/purple"
+        app:strokeWidth="50dp" />
+
+    <Button
+        android:id="@+id/bot5"
+        android:layout_width="112dp"
+        android:layout_height="wrap_content"
+        android:onClick="click1"
+        android:text="图标"
+        app:backgroundTint="@color/bule"
+        app:cornerRadius="8dp"
+        app:icon="@android:drawable/arrow_down_float"
+        app:strokeColor="@color/purple"
+        app:strokeWidth="2dp" />
+
+    <Button
+        android:id="@+id/bot6"
+        android:layout_width="106dp"
+        android:layout_height="58dp"
+        android:enabled="false"
+        android:onClick="click1"
+        android:text="禁用"
+        app:backgroundTint="@color/bule"
+        app:cornerRadius="8dp"
+        app:strokeColor="@color/purple"
+        app:strokeWidth="2dp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button7"
+        android:layout_width="101dp"
+        android:layout_height="60dp"
+        android:background="@drawable/button_selector"
+        android:enabled="true"
+        android:text="T" />
+<!--        app:strokeColor="@color/yellow"-->
+<!--        app:strokeWidth="5dp"/>-->
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:textColor="@color/white"
+        android:id="@+id/bot2"
+        android:layout_width="100dp"
+        android:layout_height="50dp"
+        android:background="@drawable/tiger"
+        android:text="注册"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/bot3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="注册"
+        app:icon="@drawable/tiger" />
+    <Button
+        android:id="@+id/bot4"
+        android:layout_width="100dp"
+        android:layout_height="50dp"
+        android:text="注册"/>
+
+</LinearLayout>
