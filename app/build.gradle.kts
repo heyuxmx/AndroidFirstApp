@@ -52,5 +52,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation("com.github.bumptech.glide:glide:4.16.0")//Glide
-//    implementation("com.github.GrenderG:Toasty:1.5.2")//Toasty
+    implementation("com.github.GrenderG:Toasty:1.5.2")//Toasty
+    implementation("com.airbnb.android:lottie:6.4.0")//lottile
 }

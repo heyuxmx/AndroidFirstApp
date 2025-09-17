@@ -1,12 +1,11 @@
-package com.heyu.firstapp
+package com.heyu.firstapp.ui
 
 import android.os.Bundle
-import android.widget.CheckedTextView
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.heyu.firstapp.R
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
