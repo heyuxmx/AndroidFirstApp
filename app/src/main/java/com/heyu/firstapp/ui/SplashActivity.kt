@@ -15,6 +15,7 @@ import com.heyu.firstapp.databinding.ActivitySplashBinding
 class SplashActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySplashBinding
     private  lateinit var countDownTimer: CountDownTimer
+    private  var hasjumped:Boolean=false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -27,16 +28,24 @@ class SplashActivity : AppCompatActivity() {
         }
         val customFont= Typeface.createFromAsset(assets,"fonts/QingNiaoHuaGuangJianMeiHei-2.ttf")
         binding.title.typeface = customFont//设置展示字体
-        binding.Countdown.typeface = customFont//设置倒计时字体
+        //跳过按钮点击事件
+        binding.Countdown.setOnClickListener {
+            countDownTimer.cancel()
+            hasjumped=true
+            val intent= Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
         startAnimation()//开始属性动画
         countDown()//开始倒计时
     }
 
 
+
     public  fun  countDown(){
         countDownTimer=object : CountDownTimer(2400,1000){
             override fun onTick(millisUntilFinished: Long) {
-                binding.Countdown.text = (millisUntilFinished / 1000+1).toString()//倒计时数字减一
+                binding.Countdown.text = ("跳过 "+(millisUntilFinished / 1000+1).toString())//倒计时数字减一
 //                binding.Countdown.animate()//倒计时属性动画，变大1.1倍150毫秒，再恢复原来大小
 ////                    .scaleY(1.1f)
 ////                    .scaleX(1.1f)
@@ -52,8 +61,10 @@ class SplashActivity : AppCompatActivity() {
             }
             override fun onFinish() {
                 finish()
-                val intent= Intent(this@SplashActivity, LoginActivity::class.java)
-                startActivity(intent)
+                if(!hasjumped) {
+                    val intent = Intent(this@SplashActivity, LoginActivity::class.java)
+                    startActivity(intent)
+                }
             }
         }.start()
     }

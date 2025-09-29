@@ -6,60 +6,86 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/background"
     tools:context=".ui.LoginActivity">
 
     <Space
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="0.3"/>
+        android:layout_height="wrap_content"
+        android:layout_weight="0.2" />
 
     <ImageView
         android:layout_width="120dp"
         android:layout_height="120dp"
         android:layout_gravity="center_horizontal"
-        android:src="@android:mipmap/sym_def_app_icon"/>
+        android:src="@mipmap/ic_launcher"/>
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.04"/>
+
     <TextView
+        android:id="@+id/welcomelogin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_margin="15dp"
-        android:text="欢迎登录"
+        android:text="欢迎登录!"
         android:textStyle="bold"
-        android:textColor="@color/black"
-        android:textSize="20sp"/>
+        android:textSize="23sp"/>
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.04"/>
 
     <com.google.android.material.textfield.TextInputLayout
+        app:boxStrokeColor="@color/black"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/usernamelayout"
         android:layout_marginHorizontal="20dp"
+        app:cursorColor="@color/black"
         android:layout_marginVertical="10dp"
-        app:startIconDrawable="@android:drawable/ic_menu_myplaces"
+        app:hintTextColor="@color/black"
+        android:paddingHorizontal="40dp"
+        app:startIconDrawable="@drawable/baseline_person_24"
         android:gravity="center_horizontal"
         android:hint="用户名">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/usernameinput"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:paddingVertical="12dp"
+            android:layout_height="wrap_content"
+            android:maxLines="1"/>
     </com.google.android.material.textfield.TextInputLayout>
 
 
     <com.google.android.material.textfield.TextInputLayout
+        app:boxStrokeColor="@color/black"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:cursorColor="@color/black"
         android:id="@+id/passwordlayout"
+        app:hintTextColor="@color/black"
         android:layout_marginHorizontal="20dp"
         android:layout_marginVertical="10dp"
+        android:paddingHorizontal="40dp"
         app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
         app:endIconMode="password_toggle"
         android:gravity="center_horizontal"
         android:hint="密码">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/passwordinput"
+            android:paddingVertical="12dp"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:maxLines="1"/>
     </com.google.android.material.textfield.TextInputLayout>
-    <Button
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.18"/>
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/loginbutton"
         android:layout_width="150dp"
         android:layout_height="wrap_content"
@@ -67,7 +93,9 @@
         android:layout_gravity="center_horizontal"
         android:backgroundTint="@color/bule"
         android:text="登录"
-        android:layout_marginBottom="20dp"/>
+        android:textSize="16sp"
+        android:layout_marginBottom="20dp"
+        app:cornerRadius="8dp"/>
     <TextView
         android:id="@+id/jumpToRegister"
         android:layout_width="match_parent"
@@ -75,7 +103,8 @@
         android:text="没有账号？点击注册"
         android:gravity="center_horizontal"
         android:textColor="#960F0505"
-        android:textSize="15sp"/>
+        android:textSize="15sp"
+        />
     <Space
         android:layout_width="match_parent"
         android:layout_height="0dp"

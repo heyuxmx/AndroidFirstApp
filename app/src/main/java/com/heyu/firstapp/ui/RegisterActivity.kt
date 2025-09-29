@@ -21,8 +21,8 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding= ActivityReigsterBinding.inflate(layoutInflater)
-        val customFont= Typeface.createFromAsset(assets,"fonts/QingNiaoHuaGuangJianMeiHei-2.ttf")
-//        binding.textview.typeface=customFont
+        val customFont= Typeface.createFromAsset(assets,"fonts/DouyinSansBold.ttf")
+        binding.userregister.typeface=customFont
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -36,8 +36,8 @@ class RegisterActivity : AppCompatActivity() {
             register()
         }
         binding.jumptologin.setOnClickListener {
-            val intent= Intent(this, LoginActivity::class.java)
-            startActivity(intent)
+            finish()
+            startActivity(Intent(this, LoginActivity::class.java))
         }
 
     }
@@ -94,8 +94,9 @@ class RegisterActivity : AppCompatActivity() {
                     Toasty.success(this, "注册成功!", Toasty.LENGTH_SHORT).show()
                     //6.将用户的注册信息填入数据库
                     dbHelper.registerUser(username, password)
-                    val intent = Intent(this, MainActivity::class.java)
-                    startActivity(intent)
+                    //7.跳转到登录页面
+                    finish()
+                    startActivity(Intent(this, LoginActivity::class.java))
                 }else{
                     Toasty.error(this, "用户名已存在!", Toasty.LENGTH_SHORT).show()
                 }

@@ -1,9 +1,11 @@
 package com.heyu.firstapp.db
 
+import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+
 
 class DataBaseHelper(
     context: Context?//创建DBHeloer时只需要传一个上下文，其他三个参数都已经写死
@@ -95,4 +97,41 @@ class DataBaseHelper(
         }
 
     }
+    fun login(name:String,password:String): Boolean{
+        val db=readableDatabase
+        val cursor=db.query(
+            TABLE_NAME,
+            arrayOf(COLUMN_ID),
+            "$COLUMN_USERNAME=? and $COLUMN_PASSWORD=?",
+            arrayOf(name,password),
+            null,null,null)
+
+
+        //关闭cursor
+        val count=cursor.count>0
+        cursor.close()
+        db.close()
+        return count
+
+    }
+
+    //查询所有用户
+    @SuppressLint("Range")
+    fun queryAllUsers(): List<User>{
+        val db=readableDatabase
+        val cursor=db.query(TABLE_NAME,arrayOf(COLUMN_ID,COLUMN_USERNAME,COLUMN_PASSWORD),null,null,null,null,null)
+        //遍历游标，将遍历结果封装为User对象，并添加到users列表中
+        val users= mutableListOf<User>()
+        while (cursor.moveToNext()){
+            val id=cursor.getInt(cursor.getColumnIndex(COLUMN_ID))
+            val name=cursor.getString(cursor.getColumnIndex(COLUMN_USERNAME))
+            val password=cursor.getString(cursor.getColumnIndex(COLUMN_PASSWORD))
+            users.add(User(id,name,password))
+        }
+        cursor.close()
+        db.close()
+        return users
+    }
+
 }
+
