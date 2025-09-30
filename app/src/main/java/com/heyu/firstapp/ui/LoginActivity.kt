@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.addTextChangedListener
@@ -32,8 +33,8 @@ class LoginActivity : AppCompatActivity() {
         //监听输入框变化
         setupListeners()
         //自定义字体
-        val customfont= Typeface.createFromAsset(assets, "fonts/DouyinSansBold.ttf")
-        binding.welcomelogin.typeface=customfont
+//        val customfont= Typeface.createFromAsset(assets, "fonts/DouyinSansBold.ttf")
+//        binding.welcomelogin.typeface=customfont
         //按钮点击事件
         binding.loginbutton.setOnClickListener {
             login()
@@ -69,12 +70,17 @@ class LoginActivity : AppCompatActivity() {
             else -> {
                 val dbHelper = DataBaseHelper(this)
                 if(dbHelper.login(name,password)){
-                    Toasty.success(this, "登录成功!", Toast.LENGTH_SHORT).show()
+                    //登录成功，缓存登录状态
+                    val sp=getSharedPreferences("login", MODE_PRIVATE)
+                    sp.edit {
+                        putBoolean("is_login",true)
+                    }
+                    Toast.makeText(this, "登录成功!", Toast.LENGTH_SHORT).show()
                     finish()
                     startActivity(Intent(this, MainActivity::class.java))
                 }
                 else
-                Toasty.error(this, "用户不存在!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "用户不存在!", Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -21,8 +22,8 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding= ActivityReigsterBinding.inflate(layoutInflater)
-        val customFont= Typeface.createFromAsset(assets,"fonts/DouyinSansBold.ttf")
-        binding.userregister.typeface=customFont
+//        val customFont= Typeface.createFromAsset(assets,"fonts/DouyinSansBold.ttf")
+//        binding.userregister.typeface=customFont
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -91,14 +92,14 @@ class RegisterActivity : AppCompatActivity() {
                 val dbHelper= DataBaseHelper(this)
                 if(!dbHelper.isRegistered(username)) {
                     //5.保存用户名和密码
-                    Toasty.success(this, "注册成功!", Toasty.LENGTH_SHORT).show()
+                    Toast.makeText(this, "注册成功!", Toast.LENGTH_SHORT).show()
                     //6.将用户的注册信息填入数据库
                     dbHelper.registerUser(username, password)
                     //7.跳转到登录页面
                     finish()
                     startActivity(Intent(this, LoginActivity::class.java))
                 }else{
-                    Toasty.error(this, "用户名已存在!", Toasty.LENGTH_SHORT).show()
+                    Toast.makeText(this, "用户名已存在!", Toast.LENGTH_SHORT).show()
                 }
             }
         }

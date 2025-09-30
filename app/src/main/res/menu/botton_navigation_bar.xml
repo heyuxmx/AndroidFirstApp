@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/tab_detect"
+        android:title="检测"
+        android:icon="@drawable/detect"/>
+    <item
+        android:id="@+id/tab_config"
+        android:title="配置"
+        android:icon="@drawable/config"/>
+    <item
+        android:id="@+id/tab_history"
+        android:title="历史"
+        android:icon="@drawable/history"/>
+    <item
+        android:id="@+id/tab_profile"
+        android:title="我的"
+        android:icon="@drawable/profile"/>
+</menu>
